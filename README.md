@@ -1,6 +1,7 @@
+
 # Guessy.
 
-A prediction market where users make guesses, trade virtual points, and watch probabilities change.
+A prediction market platform where users create markets, trade virtual points on YES / NO outcomes, and track how market probabilities change with trading activity.
 
 ## Preview
 
@@ -8,26 +9,43 @@ A prediction market where users make guesses, trade virtual points, and watch pr
 
 ## Live Demo
 
-https://guessy-27ao.vercel.app
+[https://guessy-27ao.vercel.app](https://guessy-27ao.vercel.app)
 
 ## Features
 
-- Create prediction markets
-- Trade YES / NO positions
-- Dynamic market pricing
-- User authentication
-- Portfolio & trade history
-- Market resolution
-- Trader leaderboard
+- **Prediction Markets** – Browse and create markets around different questions and events.
+- **YES / NO Trading** – Take positions on outcomes using virtual points.
+- **Dynamic Pricing** – Market probabilities adjust based on trading activity using an exponential pricing model.
+- **User Authentication** – Register and log in with securely hashed passwords and JWT authentication.
+- **Portfolio & Trade History** – Track available points and view previous trades.
+- **Market Resolution** – Resolve markets and distribute virtual payouts to users who predicted correctly.
+- **Trader Leaderboard** – Compare trading performance based on resolved markets.
 
 ## How It Works
 
-Users can browse prediction markets and sign in to receive virtual points. These points can be used to take YES or NO positions on available markets. As users trade, the market probability changes based on trading activity. When a market is resolved, users who predicted the correct outcome receive their virtual payout.
+1. Users create an account and receive 1,000 virtual points.
+2. They browse available prediction markets and choose a YES or NO position.
+3. Each trade updates the market's pricing based on the total trading activity.
+4. Users can track their trades and available balance through their profile.
+5. Once a market is resolved, users with the correct prediction receive their virtual payout.
+
+## Pricing Model
+
+Guessy uses an exponential pricing model to calculate YES and NO probabilities based on the total amount traded on each side.
+
+The pricing logic is implemented in a separate backend module, keeping market calculations independent of the API routes.
+
+As trading activity changes, the probabilities adjust dynamically while maintaining a combined probability of 100%.
 
 ## Tech Stack
 
-Next.js · React · TypeScript · CSS · Node.js · Express · PostgreSQL · Prisma
+**Frontend:** Next.js, React, TypeScript, CSS
 
+**Backend:** Node.js, Express.js
+
+**Database:** PostgreSQL, Prisma ORM
+
+**Authentication:** JWT, bcrypt
 
 ## Project Structure
 
@@ -36,49 +54,29 @@ guessy/
 │
 ├── app/
 │   ├── auth/
-│   │   └── page.tsx
 │   ├── market/
 │   │   └── [id]/
-│   │       └── page.tsx
 │   ├── profile/
-│   │   └── page.tsx
-│   ├── favicon.ico
 │   ├── globals.css
-│   ├── icon.svg
 │   ├── layout.tsx
 │   └── page.tsx
 │
 ├── prisma/
 │   ├── migrations/
-│   │   ├── 20260927191316_init/
-│   │   ├── 20260928165345_add_trades/
-│   │   ├── 20260928183132_add_users/
-│   │   ├── 20261001180106_add_price_history/
-│   │   └── migration_lock.toml
 │   └── schema.prisma
-│
-├── public/
-│   ├── file.svg
-│   ├── globe.svg
-│   ├── next.svg
-│   ├── vercel.svg
-│   └── window.svg
 │
 ├── server/
 │   ├── index.js
 │   └── pricing.js
 │
+├── public/
 ├── screenshot.png
 ├── package.json
-├── package-lock.json
 ├── next.config.ts
 ├── prisma7.config.ts
-├── tsconfig.json
-├── eslint.config.mjs
-├── postcss.config.mjs
-└── .gitignore
+└── tsconfig.json
 ```
 
 ## Status
 
-Built and deployed.
+Built and deployed. The application includes a Next.js frontend, Express backend, PostgreSQL database and dynamic market pricing functionality.
